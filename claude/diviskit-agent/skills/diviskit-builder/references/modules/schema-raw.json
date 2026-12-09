@@ -1,6 +1,6 @@
 {
-  "schema_version": "9497acfd86bde70cd3809f1f6ccd1ae3cae14651",
-  "divi_version": "5.14.0",
+  "schema_version": "adba199f8b8c6edead2f9e779cfc40b94ac9bf6c",
+  "divi_version": "5.19.1",
   "modules": {
     "divi/accordion": {
       "name": "divi/accordion",
@@ -145,7 +145,7 @@
         },
         "title": {
           "type": "object",
-          "selector": "{{selector}} > .et_pb_toggle > h1.et_pb_toggle_title, {{selector}} > .et_pb_toggle > h2.et_pb_toggle_title, {{selector}} > .et_pb_toggle > h3.et_pb_toggle_title, {{selector}} > .et_pb_toggle > h4.et_pb_toggle_title, {{selector}} > .et_pb_toggle > h5.et_pb_toggle_title, {{selector}} > .et_pb_toggle > h6.et_pb_toggle_title",
+          "selector": "{{selector}}.et_pb_accordion > .et_pb_toggle > h1.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle > h2.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle > h3.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle > h4.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle > h5.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle > h6.et_pb_toggle_title",
           "settings": {
             "decoration": {
               "font": {
@@ -300,7 +300,7 @@
           "selector": "{{selector}} .et_pb_toggle_open",
           "styleProps": {
             "font": {
-              "selector": "{{selector}}.et_pb_accordion > .et_pb_toggle_open > .et_pb_toggle_title"
+              "selector": "{{selector}}.et_pb_accordion > .et_pb_toggle_open > h1.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle_open > h2.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle_open > h3.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle_open > h4.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle_open > h5.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle_open > h6.et_pb_toggle_title"
             }
           },
           "settings": {
@@ -355,7 +355,7 @@
           "selector": "{{selector}} .et_pb_toggle_close",
           "styleProps": {
             "font": {
-              "selector": "{{selector}} > .et_pb_toggle_close > h1.et_pb_toggle_title,{{selector}} > .et_pb_toggle_close > h2.et_pb_toggle_title,{{selector}} > .et_pb_toggle_close > h3.et_pb_toggle_title,{{selector}} > .et_pb_toggle_close > h4.et_pb_toggle_title,{{selector}} > .et_pb_toggle_close > h5.et_pb_toggle_title,{{selector}} > .et_pb_toggle_close > h6.et_pb_toggle_title"
+              "selector": "{{selector}}.et_pb_accordion > .et_pb_toggle_close > h1.et_pb_toggle_title,{{selector}}.et_pb_accordion > .et_pb_toggle_close > h2.et_pb_toggle_title,{{selector}}.et_pb_accordion > .et_pb_toggle_close > h3.et_pb_toggle_title,{{selector}}.et_pb_accordion > .et_pb_toggle_close > h4.et_pb_toggle_title,{{selector}}.et_pb_accordion > .et_pb_toggle_close > h5.et_pb_toggle_title,{{selector}}.et_pb_accordion > .et_pb_toggle_close > h6.et_pb_toggle_title"
             }
           },
           "settings": {
@@ -2901,6 +2901,10 @@
                   "render": true,
                   "priority": 1,
                   "features": {
+                    "preset": [
+                      "style",
+                      "html"
+                    ],
                     "hover": false,
                     "sticky": false
                   },
@@ -3105,7 +3109,18 @@
               "important": true
             },
             "layout": {
-              "selector": "{{selector}} .et_pb_blurb_content"
+              "selector": "{{selector}} > .et_pb_blurb_content",
+              "propertySelectors": {
+                "desktop": {
+                  "value": {
+                    "justify-content": "{{selector}}, {{selector}} > .et_pb_blurb_content",
+                    "flex-direction": "{{selector}}, {{selector}} > .et_pb_blurb_content",
+                    "align-items": "{{selector}}, {{selector}} > .et_pb_blurb_content",
+                    "flex-wrap": "{{selector}}, {{selector}} > .et_pb_blurb_content",
+                    "align-content": "{{selector}}, {{selector}} > .et_pb_blurb_content"
+                  }
+                }
+              }
             }
           }
         },
@@ -4826,6 +4841,7 @@
                   "priority": 15,
                   "render": true,
                   "attrName": "number.advanced.percentSign",
+                  "multiEditKey": "number.advanced.percentSign",
                   "label": "Percent Sign",
                   "description": "Here you can choose whether the percent sign should be added after the number set above.",
                   "category": "configuration",
@@ -6426,7 +6442,7 @@
             "border": [],
             "boxShadow": [],
             "layout": {
-              "selector": "{{selector}}, {{selector}} .et_pb_contact_form"
+              "selector": "{{selector}} .et_pb_contact_form"
             }
           },
           "settings": {
@@ -12129,10 +12145,46 @@
         "portfolio": {
           "type": "object",
           "selector": "{{selector}}",
+          "scriptDataProps": {
+            "animation": {
+              "selector": "{{selector}} .et_pb_module_header"
+            },
+            "background": {
+              "selector": "{{selector}} .et_pb_module_header"
+            }
+          },
           "styleProps": {
+            "animation": {
+              "selector": "{{selector}} .et_pb_module_header"
+            },
+            "background": {
+              "selector": "{{selector}} .et_pb_module_header"
+            },
+            "border": {
+              "selector": "{{selector}} .et_pb_module_header"
+            },
+            "boxShadow": {
+              "selector": "{{selector}} .et_pb_module_header"
+            },
             "font": {
               "selector": "{{selector}} h3,{{selector}} h1.et_pb_module_header,{{selector}} h2.et_pb_module_header,{{selector}} h4.et_pb_module_header,{{selector}} h5.et_pb_module_header,{{selector}} h6.et_pb_module_header",
               "important": true
+            },
+            "filters": {
+              "selector": "{{selector}} .et_pb_module_header"
+            },
+            "sizing": {
+              "selector": "{{selector}} .et_pb_module_header"
+            },
+            "spacing": {
+              "selector": "{{selector}} .et_pb_module_header",
+              "important": true
+            },
+            "textShadow": {
+              "selector": "{{selector}} .et_pb_module_header"
+            },
+            "transform": {
+              "selector": "{{selector}} .et_pb_module_header"
             }
           },
           "settings": {
@@ -15992,7 +16044,16 @@
                     "groupLabel": "Image",
                     "grouped": true,
                     "dynamicSubgroupHost": true,
-                    "presetGroup": "divi/image"
+                    "presetGroup": "divi/image",
+                    "fields": {
+                      "sizingGroup": {
+                        "component": {
+                          "props": {
+                            "dynamicSubgroupHostLayoutStyle": "block"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -16013,6 +16074,18 @@
               }
             },
             "sizing": {
+              "selector": "{{selector}}.et_pb_gallery .et_pb_gallery_image",
+              "important": {
+                "desktop": {
+                  "value": {
+                    "width": true,
+                    "max-width": true,
+                    "min-width": true,
+                    "margin-left": true,
+                    "margin-right": true
+                  }
+                }
+              },
               "propertySelectors": {
                 "desktop": {
                   "value": {
@@ -16155,6 +16228,101 @@
                   }
                 }
               }
+            }
+          }
+        },
+        "lock": {
+          "type": "object"
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "className": {
+          "type": "string"
+        },
+        "style": {
+          "type": "object"
+        }
+      },
+      "supports": []
+    },
+    "divi/global-slot": {
+      "name": "divi/global-slot",
+      "title": "Slot",
+      "category": "structure",
+      "description": "",
+      "attributes": {
+        "module": {
+          "type": "object",
+          "selector": "{{selector}}",
+          "styleProps": {
+            "sizing": {
+              "important": {
+                "desktop": {
+                  "value": {
+                    "width": true
+                  }
+                }
+              }
+            },
+            "spacing": {
+              "important": true
+            }
+          },
+          "settings": {
+            "decoration": {
+              "animation": [],
+              "attributes": [],
+              "background": [],
+              "border": [],
+              "boxShadow": [],
+              "conditions": [],
+              "disabledOn": [],
+              "filters": [],
+              "interactions": [],
+              "overflow": [],
+              "order": [],
+              "transition": [],
+              "position": [],
+              "scroll": [],
+              "spacing": [],
+              "sizing": [],
+              "sticky": [],
+              "transform": [],
+              "zIndex": [],
+              "layout": []
+            },
+            "advanced": {
+              "elements": {
+                "groupType": "group-item",
+                "item": {
+                  "groupSlug": "contentElements",
+                  "priority": 5,
+                  "render": true,
+                  "component": {
+                    "type": "group",
+                    "name": "divi/elements",
+                    "props": {
+                      "grouped": false
+                    }
+                  }
+                }
+              },
+              "html": [],
+              "loop": [],
+              "link": {
+                "item": {
+                  "groupSlug": "contentLink",
+                  "component": {
+                    "props": {
+                      "fieldLabel": "Slot"
+                    }
+                  }
+                }
+              }
+            },
+            "meta": {
+              "meta": []
             }
           }
         },
@@ -16870,7 +17038,15 @@
                     "type": "group",
                     "name": "divi/layout",
                     "props": {
-                      "grouped": true
+                      "grouped": true,
+                      "defaultGroupAttr": {
+                        "desktop": {
+                          "value": {
+                            "flexDirection": "column",
+                            "alignItems": "flex-start"
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -17375,7 +17551,7 @@
         },
         "icon": {
           "type": "object",
-          "selector": "{{selector}} .et_pb_icon_wrap .et-pb-icon",
+          "selector": "{{selector}} > .et_pb_icon_wrap > .et-pb-icon",
           "supportsCustomAttributes": true,
           "settings": {
             "innerContent": {
@@ -17476,6 +17652,7 @@
                     "props": {
                       "cssProperty": "font-size",
                       "min": 1,
+                      "minLimit": 1,
                       "max": 120
                     }
                   }
@@ -17684,6 +17861,7 @@
                     "props": {
                       "cssProperty": "font-size",
                       "min": 1,
+                      "minLimit": 1,
                       "max": 120
                     }
                   }
@@ -17996,6 +18174,7 @@
                     "props": {
                       "cssProperty": "font-size",
                       "min": 1,
+                      "minLimit": 1,
                       "max": 120
                     }
                   }
@@ -18109,10 +18288,6 @@
                   "label": "Image Alignment",
                   "description": "Here you can choose the image alignment.",
                   "category": "layout",
-                  "multipleChoices": false,
-                  "onChangeParams": [
-                    "multipleChoices"
-                  ],
                   "render": true,
                   "priority": 50,
                   "features": {
@@ -18123,6 +18298,7 @@
                     "type": "field",
                     "name": "divi/button-options",
                     "props": {
+                      "allowClickToUnset": false,
                       "options": {
                         "left": {
                           "icon": "divi/align-left"
@@ -18591,7 +18767,7 @@
                     "type": "field",
                     "props": {
                       "min": 1,
-                      "max": 24,
+                      "max": 100,
                       "step": 1,
                       "defaultUnit": ""
                     }
@@ -19060,6 +19236,7 @@
                     "props": {
                       "cssProperty": "font-size",
                       "min": 1,
+                      "minLimit": 1,
                       "max": 120
                     }
                   }
@@ -20598,9 +20775,36 @@
         },
         "menu": {
           "type": "object",
-          "selector": "",
+          "selector": "{{selector}}.et_pb_menu .et_pb_menu__menu > nav > ul li > a",
           "styleProps": {
+            "layout": {
+              "render": {
+                "display": true
+              }
+            },
+            "transform": {
+              "selectors": {
+                "desktop": {
+                  "value": "{{selector}}.et_pb_menu ul li a",
+                  "hover": "{{selector}}.et_pb_menu ul li a"
+                }
+              }
+            },
             "background": {
+              "featureSelectors": {
+                "mask": {
+                  "desktop": {
+                    "value": "{{selector}}.et_pb_menu ul li a > .et_pb_background_mask",
+                    "hover": "{{selector}}.et_pb_menu ul li a{{:hover}} > .et_pb_background_mask"
+                  }
+                },
+                "pattern": {
+                  "desktop": {
+                    "value": "{{selector}}.et_pb_menu ul li a > .et_pb_background_pattern",
+                    "hover": "{{selector}}.et_pb_menu ul li a{{:hover}} > .et_pb_background_pattern"
+                  }
+                }
+              },
               "selectors": {
                 "desktop": {
                   "value": "{{selector}}.et_pb_menu ul li a",
@@ -20974,6 +21178,76 @@
             }
           },
           "settings": {
+            "advanced": {
+              "collapsible": {
+                "groupType": "group-item",
+                "item": {
+                  "groupSlug": "designCollapsibleMobileMenu",
+                  "priority": 10,
+                  "render": true,
+                  "label": "Collapsible Mobile Menu",
+                  "description": "Enable collapsible submenus in the mobile menu. Parent items with children get an expand/collapse control.",
+                  "category": "layout",
+                  "defaultAttr": {
+                    "desktop": {
+                      "value": "off"
+                    }
+                  },
+                  "features": {
+                    "responsive": false,
+                    "hover": false,
+                    "sticky": false,
+                    "preset": [
+                      "html"
+                    ]
+                  },
+                  "component": {
+                    "type": "field",
+                    "name": "divi/toggle",
+                    "props": {
+                      "options": {
+                        "off": "No",
+                        "on": "Yes"
+                      }
+                    }
+                  }
+                }
+              },
+              "parentLinksActive": {
+                "groupType": "group-item",
+                "item": {
+                  "groupSlug": "designCollapsibleMobileMenu",
+                  "priority": 20,
+                  "render": true,
+                  "label": "Parent Links Active",
+                  "description": "When enabled, parent menu links remain clickable while the expand/collapse control toggles submenus. When disabled, interacting with the parent item expands or collapses the submenu instead of navigating.",
+                  "category": "layout",
+                  "defaultAttr": {
+                    "desktop": {
+                      "value": "on"
+                    }
+                  },
+                  "features": {
+                    "responsive": false,
+                    "hover": false,
+                    "sticky": false,
+                    "preset": [
+                      "html"
+                    ]
+                  },
+                  "component": {
+                    "type": "field",
+                    "name": "divi/toggle",
+                    "props": {
+                      "options": {
+                        "off": "No",
+                        "on": "Yes"
+                      }
+                    }
+                  }
+                }
+              }
+            },
             "decoration": {
               "background": {
                 "groupType": "group-item",
@@ -21403,6 +21677,291 @@
             }
           }
         },
+        "collapsibleMenu": {
+          "type": "object",
+          "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.menu-item-has-children > .mobile-toggle, {{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.page_item_has_children > .mobile-toggle",
+          "styleProps": {
+            "background": {
+              "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.menu-item-has-children > .mobile-toggle, {{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.page_item_has_children > .mobile-toggle",
+              "important": true
+            },
+            "spacing": {
+              "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.menu-item-has-children > .mobile-toggle, {{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.page_item_has_children > .mobile-toggle",
+              "important": true
+            },
+            "border": {
+              "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.menu-item-has-children > .mobile-toggle, {{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.page_item_has_children > .mobile-toggle",
+              "important": true
+            },
+            "boxShadow": {
+              "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.menu-item-has-children > .mobile-toggle, {{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.page_item_has_children > .mobile-toggle"
+            }
+          },
+          "settings": {
+            "decoration": {
+              "background": {
+                "groupType": "group-item",
+                "item": {
+                  "groupSlug": "designCollapsibleMobileMenu",
+                  "priority": 50,
+                  "render": true,
+                  "component": {
+                    "type": "group",
+                    "name": "divi/background",
+                    "props": {
+                      "grouped": true,
+                      "fieldLabel": "Toggle"
+                    }
+                  }
+                }
+              },
+              "spacing": {
+                "groupType": "group-item",
+                "item": {
+                  "groupSlug": "designCollapsibleMobileMenu",
+                  "priority": 60,
+                  "render": true,
+                  "component": {
+                    "type": "group",
+                    "name": "divi/spacing",
+                    "props": {
+                      "grouped": true,
+                      "fieldLabel": "Toggle"
+                    }
+                  }
+                }
+              },
+              "border": {
+                "groupType": "group-item",
+                "item": {
+                  "groupSlug": "designCollapsibleMobileMenu",
+                  "priority": 70,
+                  "render": true,
+                  "component": {
+                    "type": "group",
+                    "name": "divi/border",
+                    "props": {
+                      "grouped": true,
+                      "fieldLabel": "Toggle"
+                    }
+                  }
+                }
+              },
+              "boxShadow": {
+                "groupType": "group-item",
+                "item": {
+                  "groupSlug": "designCollapsibleMobileMenu",
+                  "priority": 80,
+                  "render": true,
+                  "component": {
+                    "type": "group",
+                    "name": "divi/box-shadow",
+                    "props": {
+                      "grouped": true,
+                      "fieldLabel": "Toggle"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "collapsibleMenuOpenIcon": {
+          "type": "object",
+          "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu .mobile-toggle .et_pb_menu__collapsible-icon:before",
+          "styleProps": {
+            "icon": {
+              "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu .mobile-toggle .et_pb_menu__collapsible-icon:before",
+              "important": {
+                "desktop": {
+                  "value": {
+                    "font-family": true,
+                    "content": true,
+                    "font-weight": true
+                  }
+                }
+              }
+            },
+            "font": {
+              "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu .mobile-toggle .et_pb_menu__collapsible-icon:before",
+              "important": true
+            }
+          },
+          "settings": {
+            "decoration": {
+              "icon": {
+                "groupType": "group-items",
+                "items": {
+                  "collapsibleMenuOpenIcon": {
+                    "groupSlug": "designCollapsibleMobileMenu",
+                    "attrName": "collapsibleMenuOpenIcon.decoration.icon",
+                    "label": "Collapsible Menu Open Icon",
+                    "description": "Choose an icon to display when a collapsible mobile submenu is closed.",
+                    "render": true,
+                    "priority": 30,
+                    "component": {
+                      "type": "field",
+                      "name": "divi/icon-picker"
+                    }
+                  }
+                }
+              },
+              "font": {
+                "groupType": "group-items",
+                "items": {
+                  "collapsibleMenuOpenIconSize": {
+                    "groupSlug": "designCollapsibleMobileMenu",
+                    "priority": 32,
+                    "render": true,
+                    "attrName": "collapsibleMenuOpenIcon.decoration.font.font",
+                    "subName": "size",
+                    "label": "Collapsible Menu Open Icon Size",
+                    "description": "Control the size of the icon by increasing or decreasing the font size.",
+                    "defaultAttr": {
+                      "desktop": {
+                        "value": {
+                          "size": "24px"
+                        }
+                      }
+                    },
+                    "component": {
+                      "name": "divi/range",
+                      "type": "field",
+                      "props": {
+                        "cssProperty": "font-size",
+                        "defaultUnit": "px",
+                        "max": 120,
+                        "min": 1,
+                        "step": 1
+                      }
+                    },
+                    "features": {
+                      "dynamicContent": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "collapsibleMenuOpenIconColor": {
+                    "groupSlug": "designCollapsibleMobileMenu",
+                    "priority": 34,
+                    "render": true,
+                    "attrName": "collapsibleMenuOpenIcon.decoration.font.font",
+                    "subName": "color",
+                    "label": "Collapsible Menu Open Icon Color",
+                    "description": "Here you can define a custom color for the collapsible menu open icon.",
+                    "features": {
+                      "dynamicContent": {
+                        "type": "color"
+                      }
+                    },
+                    "component": {
+                      "name": "divi/color-picker",
+                      "type": "field"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "collapsibleMenuCloseIcon": {
+          "type": "object",
+          "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.et_pb_collapsible_menu_open > .mobile-toggle .et_pb_menu__collapsible-icon:before",
+          "styleProps": {
+            "icon": {
+              "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.et_pb_collapsible_menu_open > .mobile-toggle .et_pb_menu__collapsible-icon:before",
+              "important": {
+                "desktop": {
+                  "value": {
+                    "font-family": true,
+                    "content": true,
+                    "font-weight": true
+                  }
+                }
+              }
+            },
+            "font": {
+              "selector": "{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.et_pb_collapsible_menu_open > .mobile-toggle .et_pb_menu__collapsible-icon:before",
+              "important": true
+            }
+          },
+          "settings": {
+            "decoration": {
+              "icon": {
+                "groupType": "group-items",
+                "items": {
+                  "collapsibleMenuCloseIcon": {
+                    "groupSlug": "designCollapsibleMobileMenu",
+                    "attrName": "collapsibleMenuCloseIcon.decoration.icon",
+                    "label": "Collapsible Menu Close Icon",
+                    "description": "Choose an icon to display when a collapsible mobile submenu is open.",
+                    "render": true,
+                    "priority": 40,
+                    "component": {
+                      "type": "field",
+                      "name": "divi/icon-picker"
+                    }
+                  }
+                }
+              },
+              "font": {
+                "groupType": "group-items",
+                "items": {
+                  "collapsibleMenuCloseIconSize": {
+                    "groupSlug": "designCollapsibleMobileMenu",
+                    "priority": 42,
+                    "render": true,
+                    "attrName": "collapsibleMenuCloseIcon.decoration.font.font",
+                    "subName": "size",
+                    "label": "Collapsible Menu Close Icon Size",
+                    "description": "Control the size of the icon by increasing or decreasing the font size.",
+                    "defaultAttr": {
+                      "desktop": {
+                        "value": {
+                          "size": "24px"
+                        }
+                      }
+                    },
+                    "component": {
+                      "name": "divi/range",
+                      "type": "field",
+                      "props": {
+                        "cssProperty": "font-size",
+                        "defaultUnit": "px",
+                        "max": 120,
+                        "min": 1,
+                        "step": 1
+                      }
+                    },
+                    "features": {
+                      "dynamicContent": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "collapsibleMenuCloseIconColor": {
+                    "groupSlug": "designCollapsibleMobileMenu",
+                    "priority": 44,
+                    "render": true,
+                    "attrName": "collapsibleMenuCloseIcon.decoration.font.font",
+                    "subName": "color",
+                    "label": "Collapsible Menu Close Icon Color",
+                    "description": "Here you can define a custom color for the collapsible menu close icon.",
+                    "features": {
+                      "dynamicContent": {
+                        "type": "color"
+                      }
+                    },
+                    "component": {
+                      "name": "divi/color-picker",
+                      "type": "field"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "lock": {
           "type": "object"
         },
@@ -21557,6 +22116,11 @@
         "number": {
           "type": "object",
           "selector": "{{selector}}.et_pb_number_counter .percent p",
+          "styleProps": {
+            "font": {
+              "selector": "{{selector}}.et_pb_number_counter.et_pb_module .percent p"
+            }
+          },
           "supportsCustomAttributes": true,
           "settings": {
             "advanced": {
@@ -21566,6 +22130,7 @@
                   "groupSlug": "contentElements",
                   "priority": 15,
                   "render": true,
+                  "multiEditKey": "number.advanced.percentSign",
                   "label": "Percent Sign",
                   "description": "Here you can choose whether the percent sign should be added after the number set above.",
                   "category": "configuration",
@@ -22174,7 +22739,7 @@
           "selector": "{{selector}}",
           "styleProps": {
             "background": {
-              "selector": "{{selector}} .et_pb_portfolio_item"
+              "selector": "{{selector}}"
             },
             "spacing": {
               "important": {
@@ -23938,13 +24503,13 @@
               "selector": "{{selectorPrefix}}.et_pb_posts_nav{{baseSelector}} a"
             },
             "spacing": {
-              "selector": "{{selectorPrefix}}.et_pb_posts_nav{{baseSelector}} span.nav-previous a, {{selectorPrefix}}.et_pb_posts_nav{{baseSelector}} span.nav-next a"
+              "selector": "{{selector}} .wp-pagenavi a, {{selector}} .wp-pagenavi span, {{selectorPrefix}}.et_pb_posts_nav{{baseSelector}} span.nav-previous a, {{selectorPrefix}}.et_pb_posts_nav{{baseSelector}} span.nav-next a"
             },
             "border": {
               "selector": "{{selectorPrefix}}.et_pb_posts_nav{{baseSelector}} span.nav-previous a, {{selectorPrefix}}.et_pb_posts_nav{{baseSelector}} span.nav-next a"
             },
             "boxShadow": {
-              "selector": "{{selector}} .nav-previous a, {{selector}} .nav-next a",
+              "selector": "{{selector}} .wp-pagenavi a, {{selector}} .wp-pagenavi span, {{selector}} .nav-previous a, {{selector}} .nav-next a",
               "important": true
             }
           },
@@ -24352,6 +24917,7 @@
                 "desktop": {
                   "value": {
                     "height": "{{selector}}, {{selector}} .et_pb_slide",
+                    "min-height": "{{selector}}, {{selector}} .et_pb_slide",
                     "margin-left": "{{selector}}.et_pb_module",
                     "margin-right": "{{selector}}.et_pb_module"
                   }
@@ -32614,6 +33180,7 @@
                       "props": {
                         "cssProperty": "font-size",
                         "min": 1,
+                        "minLimit": 1,
                         "max": 120
                       }
                     }
@@ -32883,6 +33450,7 @@
                       "props": {
                         "cssProperty": "font-size",
                         "min": 1,
+                        "minLimit": 1,
                         "max": 120
                       }
                     }
@@ -35680,7 +36248,7 @@
         },
         "content": {
           "type": "object",
-          "selector": "{{selector}} .et_pb_text_inner",
+          "selector": "{{selector}} > .et_pb_text_inner",
           "elementType": "content",
           "attributes": {
             "class": "et_pb_text_inner"

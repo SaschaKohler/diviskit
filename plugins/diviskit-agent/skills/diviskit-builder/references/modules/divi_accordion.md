@@ -2,8 +2,8 @@
 `divi/accordion`
 
 - Category: `module`
-- Divi version: 5.14.0
-- Schema version: `9497acfd86bde70cd3809f1f6ccd1ae3cae14651`
+- Divi version: 5.19.1
+- Schema version: `adba199f8b8c6edead2f9e779cfc40b94ac9bf6c`
 
 ## Element Map
 
@@ -77,7 +77,7 @@
 | Element | Selector |
 |---------|----------|
 | `module` | `{{selector}}` |
-| `title` | `{{selector}} > .et_pb_toggle > h1.et_pb_toggle_title, {{selector}} > .et_pb_toggle > h2.et_pb_toggle_title, {{selector}}...` |
+| `title` | `{{selector}}.et_pb_accordion > .et_pb_toggle > h1.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle > h2....` |
 | `closedToggleIcon` | `{{selector}} > .et_pb_toggle_close:not(.et_pb_toggle_empty) > .et_pb_toggle_title:before` |
 | `content` | `{{selector}}.et_pb_accordion .et_pb_toggle_content` |
 | `openToggle` | `{{selector}} .et_pb_toggle_open` |

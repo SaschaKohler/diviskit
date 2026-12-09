@@ -1,18 +1,19 @@
 # DiviSkit Module Reference
 
-Auto-generated from Divi 5.14.0 schema dump.
-Schema version: `9497acfd86bde70cd3809f1f6ccd1ae3cae14651`
-Generated: 87 modules
+Auto-generated from Divi 5.19.1 schema dump.
+Schema version: `adba199f8b8c6edead2f9e779cfc40b94ac9bf6c`
+Generated: 88 modules
 
 This reference replaces the Diviskit Pro Tier 2+3 module maps.
 Generated via `diviskit_schema_get_module` with `mode: 'dump_all'`.
 
-## structure (6)
+## structure (7)
 
 | Module | Title | Elements | innerContent |
 |--------|-------|----------|-------------|
 | [`divi/column`](divi_column.md) | Column | 5 | 0 |
 | [`divi/column-inner`](divi_column-inner.md) | Inner Column | 5 | 0 |
+| [`divi/global-slot`](divi_global-slot.md) | Slot | 5 | 0 |
 | [`divi/group`](divi_group.md) | Group | 5 | 0 |
 | [`divi/row`](divi_row.md) | Row | 5 | 0 |
 | [`divi/row-inner`](divi_row-inner.md) | Inner Row | 5 | 0 |
@@ -52,7 +53,7 @@ Generated via `diviskit_schema_get_module` with `mode: 'dump_all'`.
 | [`divi/login`](divi_login.md) | Login | 9 | 3 |
 | [`divi/lottie`](divi_lottie.md) | Lottie | 6 | 1 |
 | [`divi/map`](divi_map.md) | Map | 6 | 1 |
-| [`divi/menu`](divi_menu.md) | Menu | 14 | 1 |
+| [`divi/menu`](divi_menu.md) | Menu | 17 | 1 |
 | [`divi/number-counter`](divi_number-counter.md) | Number Counter | 7 | 2 |
 | [`divi/payment-button`](divi_payment-button.md) | Payment Button | 6 | 1 |
 | [`divi/portfolio`](divi_portfolio.md) | Portfolio | 12 | 1 |

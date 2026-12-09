@@ -2,8 +2,8 @@
 `divi/menu`
 
 - Category: `module`
-- Divi version: 5.14.0
-- Schema version: `9497acfd86bde70cd3809f1f6ccd1ae3cae14651`
+- Divi version: 5.19.1
+- Schema version: `adba199f8b8c6edead2f9e779cfc40b94ac9bf6c`
 
 ## innerContent
 
@@ -18,6 +18,9 @@
 | `cartIcon` | `object` | `cartIcon.settings.decoration.font` |
 | `cartQuantity` | `object` | `cartQuantity.settings.decoration.font`, `cartQuantity.settings.decoration.font.item`, `cartQuantity.settings.decoration.font.item.color`, `cartQuantity.settings.decoration.font.item.family`, `cartQuantity.settings.decoration.font.item.letterSpacing`, `cartQuantity.settings.decoration.font.item.lineHeight`, `cartQuantity.settings.decoration.font.item.size`, `cartQuantity.settings.decoration.font.item.textAlign` |
 | `className` | `string` | — |
+| `collapsibleMenu` | `object` | `collapsibleMenu.settings.decoration.background`, `collapsibleMenu.settings.decoration.border`, `collapsibleMenu.settings.decoration.boxShadow`, `collapsibleMenu.settings.decoration.spacing` |
+| `collapsibleMenuCloseIcon` | `object` | `collapsibleMenuCloseIcon.settings.decoration.font`, `collapsibleMenuCloseIcon.settings.decoration.icon` |
+| `collapsibleMenuOpenIcon` | `object` | `collapsibleMenuOpenIcon.settings.decoration.font`, `collapsibleMenuOpenIcon.settings.decoration.icon` |
 | `hamburgerMenuIcon` | `object` | `hamburgerMenuIcon.settings.decoration.font` |
 | `lock` | `object` | — |
 | `logo` | `object` | `logo.settings.decoration.border`, `logo.settings.decoration.border.item`, `logo.settings.decoration.border.item.radius`, `logo.settings.decoration.border.item.styles`, `logo.settings.decoration.boxShadow`, `logo.settings.decoration.boxShadow.item`, `logo.settings.decoration.boxShadow.item.position`, `logo.settings.decoration.boxShadow.item.style` *(+7 more)* |
@@ -44,6 +47,23 @@
 - `cartQuantity.settings.decoration.font.item.lineHeight`
 - `cartQuantity.settings.decoration.font.item.size`
 - `cartQuantity.settings.decoration.font.item.textAlign`
+
+### `collapsibleMenu` decoration paths
+
+- `collapsibleMenu.settings.decoration.background`
+- `collapsibleMenu.settings.decoration.border`
+- `collapsibleMenu.settings.decoration.boxShadow`
+- `collapsibleMenu.settings.decoration.spacing`
+
+### `collapsibleMenuCloseIcon` decoration paths
+
+- `collapsibleMenuCloseIcon.settings.decoration.font`
+- `collapsibleMenuCloseIcon.settings.decoration.icon`
+
+### `collapsibleMenuOpenIcon` decoration paths
+
+- `collapsibleMenuOpenIcon.settings.decoration.font`
+- `collapsibleMenuOpenIcon.settings.decoration.icon`
 
 ### `hamburgerMenuIcon` decoration paths
 
@@ -117,8 +137,12 @@
 |---------|----------|
 | `module` | `{{selector}}.et_pb_menu` |
 | `logo` | `{{selector}} .et_pb_menu__logo-wrap img` |
+| `menu` | `{{selector}}.et_pb_menu .et_pb_menu__menu > nav > ul li > a` |
 | `menuContent` | `{{selector}} .et_pb_menu__menu` |
 | `menuMobile` | `{{selector}} .et_mobile_nav_menu` |
 | `cartQuantity` | `{{selector}}.et_pb_menu .et_pb_menu__icon.et_pb_menu__icon__with_count .et_pb_menu__cart-count` |
 | `cartIcon` | `{{selector}} .et_pb_menu__icon.et_pb_menu__cart-button` |
 | `searchIcon` | `{{selector}} .et_pb_menu__icon.et_pb_menu__search-button` |
+| `collapsibleMenu` | `{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.menu-item-has-children > .mobile-toggle, {{selector}}.et_...` |
+| `collapsibleMenuOpenIcon` | `{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu .mobile-toggle .et_pb_menu__collapsible-icon:before` |
+| `collapsibleMenuCloseIcon` | `{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.et_pb_collapsible_menu_open > .mobile-toggle .et_pb_menu_...` |

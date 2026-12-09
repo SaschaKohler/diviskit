@@ -1,8 +1,8 @@
 # DiviSkit Module Reference (Tier 3)
 
-Auto-generated from Divi 5.14.0 schema dump.
-Schema version: `9497acfd86bde70cd3809f1f6ccd1ae3cae14651`
-Modules: 87
+Auto-generated from Divi 5.19.1 schema dump.
+Schema version: `adba199f8b8c6edead2f9e779cfc40b94ac9bf6c`
+Modules: 88
 
 Each entry lists **elements**, **innerContent shapes**, and **surprises** only.
 Standard decoration (`{element}.decoration.*`) is assumed — NOT repeated here.
@@ -13,7 +13,7 @@ Re-generate with: `python3 gen_all.py`
 
 ---
 
-## Structure Modules (6)
+## Structure Modules (7)
 
 ### Column
 `divi/column`
@@ -28,6 +28,16 @@ Re-generate with: `python3 gen_all.py`
 `divi/column-inner`
 
 **Elements**: `module`
+
+---
+
+### Slot
+`divi/global-slot`
+
+**Elements**: `module`
+
+- CSS `!important` on `module.sizing.width`
+- CSS `!important` on `module.spacing`
 
 ---
 
@@ -93,7 +103,7 @@ Re-generate with: `python3 gen_all.py`
 - CSS `!important` on `module.spacing.margin`
 
 **CSS selectors**:
-- `title`: `{{selector}} > .et_pb_toggle > h1.et_pb_toggle_title, {{selector}} > .et_pb_toggle > h2.et_pb_toggle_title, {{selector}}...`
+- `title`: `{{selector}}.et_pb_accordion > .et_pb_toggle > h1.et_pb_toggle_title, {{selector}}.et_pb_accordion > .et_pb_toggle > h2....`
 - `closedToggleIcon`: `{{selector}} > .et_pb_toggle_close:not(.et_pb_toggle_empty) > .et_pb_toggle_title:before`
 - `content`: `{{selector}}.et_pb_accordion .et_pb_toggle_content`
 - `openToggle`: `{{selector}} .et_pb_toggle_open`
@@ -550,8 +560,7 @@ Re-generate with: `python3 gen_all.py`
 - `overlay.advanced.hoverOverlayColor` — element-specific advanced field
 - `galleryGrid.decoration` limited to: layout
 - CSS `!important` on `caption.font.color`
-- CSS `!important` on `image.spacing.margin-left`
-- CSS `!important` on `image.spacing.margin-right`
+- CSS `!important` on `image`: sizing.margin-left, sizing.margin-right, sizing.max-width, sizing.min-width, sizing.width, spacing.margin-left, spacing.margin-right
 - CSS `!important` on `module`: sizing.margin-left, sizing.margin-right, spacing.margin
 - CSS `!important` on `pagination`: font.color, font.phone.text-align, font.tablet.text-align, font.text-align
 - CSS `!important` on `title.font.color`
@@ -624,7 +633,7 @@ Re-generate with: `python3 gen_all.py`
 - CSS `!important` on `module.spacing`
 
 **CSS selectors**:
-- `icon`: `{{selector}} .et_pb_icon_wrap .et-pb-icon`
+- `icon`: `{{selector}} > .et_pb_icon_wrap > .et-pb-icon`
 
 ---
 
@@ -778,7 +787,7 @@ Re-generate with: `python3 gen_all.py`
 ### Menu
 `divi/menu`
 
-**Elements**: `cartIcon`, `cartQuantity`, `hamburgerMenuIcon`, `logo`, `menu`, `menuContent`, `menuDropdown`, `menuMobile`, `module`, `searchIcon`
+**Elements**: `cartIcon`, `cartQuantity`, `collapsibleMenu`, `collapsibleMenuCloseIcon`, `collapsibleMenuOpenIcon`, `hamburgerMenuIcon`, `logo`, `menu`, `menuContent`, `menuDropdown`, `menuMobile`, `module`, `searchIcon`
 
 | Element | innerContent | Preset |
 |---------|-------------|--------|
@@ -792,6 +801,8 @@ Re-generate with: `python3 gen_all.py`
 - `menuDropdown.advanced.lineColor` — element-specific advanced field
 - `menuDropdown.advanced.activeLinkColor` — element-specific advanced field
 - `menuDropdown.decoration` limited to: background
+- `menuMobile.advanced.collapsible` — element-specific advanced field
+- `menuMobile.advanced.parentLinksActive` — element-specific advanced field
 - `menuMobile.decoration` limited to: background
 - `cartQuantity.advanced.show` — element-specific advanced field
 - `cartIcon.advanced.show` — element-specific advanced field
@@ -800,6 +811,9 @@ Re-generate with: `python3 gen_all.py`
 - VB-hidden: `logo.decoration.sizing.minHeight` (functional via block JSON)
 - VB-hidden: `menu.decoration.font.textAlign` (functional via block JSON)
 - VB-hidden: `cartQuantity.decoration.font.textAlign` (functional via block JSON)
+- CSS `!important` on `collapsibleMenu`: background, border, spacing
+- CSS `!important` on `collapsibleMenuCloseIcon`: font, icon.content, icon.font-family, icon.font-weight
+- CSS `!important` on `collapsibleMenuOpenIcon`: font, icon.content, icon.font-family, icon.font-weight
 - CSS `!important` on `menuDropdown.background`
 - CSS `!important` on `menuDropdown.font.color`
 - CSS `!important` on `menuMobile.background`
@@ -809,11 +823,15 @@ Re-generate with: `python3 gen_all.py`
 **CSS selectors**:
 - `module`: `{{selector}}.et_pb_menu`
 - `logo`: `{{selector}} .et_pb_menu__logo-wrap img`
+- `menu`: `{{selector}}.et_pb_menu .et_pb_menu__menu > nav > ul li > a`
 - `menuContent`: `{{selector}} .et_pb_menu__menu`
 - `menuMobile`: `{{selector}} .et_mobile_nav_menu`
 - `cartQuantity`: `{{selector}}.et_pb_menu .et_pb_menu__icon.et_pb_menu__icon__with_count .et_pb_menu__cart-count`
 - `cartIcon`: `{{selector}} .et_pb_menu__icon.et_pb_menu__cart-button`
 - `searchIcon`: `{{selector}} .et_pb_menu__icon.et_pb_menu__search-button`
+- `collapsibleMenu`: `{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.menu-item-has-children > .mobile-toggle, {{selector}}.et_...`
+- `collapsibleMenuOpenIcon`: `{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu .mobile-toggle .et_pb_menu__collapsible-icon:before`
+- `collapsibleMenuCloseIcon`: `{{selector}}.et_pb_menu--collapsible-mobile .et_mobile_menu li.et_pb_collapsible_menu_open > .mobile-toggle .et_pb_menu_...`
 
 ---
 
@@ -1397,7 +1415,7 @@ Re-generate with: `python3 gen_all.py`
 - CSS `!important` on `module`: sizing.margin-left, sizing.margin-right, spacing
 
 **CSS selectors**:
-- `content`: `{{selector}} .et_pb_text_inner`
+- `content`: `{{selector}} > .et_pb_text_inner`
 
 ---
 
@@ -1718,6 +1736,7 @@ Re-generate with: `python3 gen_all.py`
 - CSS `!important` on `meta.font.color`
 - CSS `!important` on `overlay`: icon.color, icon.content, icon.font-family, icon.font-weight
 - CSS `!important` on `portfolio.font`
+- CSS `!important` on `portfolio.spacing`
 - CSS `!important` on `title.font`
 
 **CSS selectors**:

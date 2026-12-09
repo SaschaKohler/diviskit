@@ -2,8 +2,8 @@
 `divi/text`
 
 - Category: `module`
-- Divi version: 5.14.0
-- Schema version: `9497acfd86bde70cd3809f1f6ccd1ae3cae14651`
+- Divi version: 5.19.1
+- Schema version: `adba199f8b8c6edead2f9e779cfc40b94ac9bf6c`
 
 ## innerContent
 
@@ -57,4 +57,4 @@
 | Element | Selector |
 |---------|----------|
 | `module` | `{{selector}}` |
-| `content` | `{{selector}} .et_pb_text_inner` |
+| `content` | `{{selector}} > .et_pb_text_inner` |
