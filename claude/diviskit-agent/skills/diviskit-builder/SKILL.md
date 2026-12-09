@@ -5,7 +5,7 @@ compatibility: Requires diviskit-mcp MCP server connected to a WordPress site wi
 metadata:
   author: diviskit
   version: "1.1"
-  divi-version: "5.14.0"
+  divi-version: "5.19.1"
 ---
 
 # DiviSkit Builder Skill

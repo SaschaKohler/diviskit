@@ -27,4 +27,8 @@ artifacts), `templates/` (site AGENTS.md + MCP config templates),
 - Remote: `git@github.com:SaschaKohler/diviskit.git`
 - Dev/test site: `diviskit-shop` (`https://diviskit-shop.ddev.site`,
   sibling dir `../diviskit-shop`) — the vendokit store.
-- Release: `bin/release.sh <slug> <version> [--push] [--staging]`.
+- Release: `bin/release.sh <slug> <version> [--staging] [--prod] [--push] [--dry-run]`
+  (`--dry-run` prints the plan; `--prod` attaches to the shop.diviskit.com
+  store, ns `wordpress-diviskit-shop`). release.sh also bumps readme.txt
+  `Stable tag` and the Claude bundle `plugin.json` version. Git tags are
+  set by hand after merge (`v<version>`).

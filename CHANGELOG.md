@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased
+## v1.7.11 — diviskit-agent 1.7.11
+
+### Skills
+
+- `diviskit-builder` module references regenerated from the Divi **5.19.1**
+  schema dump (schema `adba199f…`, 87 → 88 modules): SKILL.md
+  `divi-version` 5.14.0 → 5.19.1, `references/module-formats.md` and
+  `references/modules/*` updated, new `divi/global-slot` reference
+  (`references/modules/divi_global-slot.md`).
+- `claude/diviskit-agent` marketplace bundle re-synced; its
+  `plugin.json` version now tracks the diviskit-agent release (1.7.11),
+  so `claude plugin update diviskit-agent@diviskit` picks it up.
+
+### Release tooling
+
+- `bin/release.sh --prod` attaches the zip to the production store product
+  (namespace `wordpress-diviskit`), analogous to `--staging`.
+- Store `requires_php` / `requires` meta are now taken from the plugin
+  header (`Requires PHP:` / `Requires at least:`) on dev, staging and prod.
+- `release.sh` bumps the Claude bundle `plugin.json` version alongside the
+  plugin header for diviskit-agent.
+- Release zips are built under `<site>/.diviskit/tmp/release-zips/`
+  (previously `.devin/tmp/release-zips/`).
+
+## v1.7.10 — diviskit-agent 1.7.10 (2026-10-12)
 
 ### Validation hardening
 
@@ -13,6 +37,8 @@
 - `diviskit-builder` skill and the AGENTS.md template gain an explicit
   rule: never emit `[et_pb_*]` — authoring targets `<!-- divi/... -->`
   block comments with JSON attrs.
+
+## v1.7.9 — diviskit-agent 1.7.9 (2026-10-12)
 
 ### Client support
 
@@ -29,6 +55,34 @@
   project-rules template works unchanged.
 - Setup docs, README and the AGENTS.md Grundtemplate now cover dsh
   alongside Claude Code, Codex, Devin, opencode and Cursor.
+
+### Tests
+
+- Playwright e2e suite (`tests/e2e`: fresh instance, plugin install,
+  skills bundles, MCP, admin UI) plus a wp-phpunit scaffold for
+  diviskit-agent. `bin/release.sh` runs the e2e gate by default for
+  diviskit-agent (`--tests` / `--skip-tests`).
+
+## v1.7.8 — diviskit-agent 1.7.8 (2026-10-11)
+
+### Client support
+
+- Adds opencode as a supported skill-install client:
+  `install-skills.sh --client opencode` targets `.opencode/skills/`
+  (project) and `~/.config/opencode/skills/` (user) and resolves
+  credentials from `opencode.json[c]` (`mcp.<name>.environment`, v2
+  `mcp.servers.<name>.environment`, `{env:NAME}` references, JSONC).
+- New `templates/opencode/opencode.json`; setup docs updated.
+
+### MCP Server
+
+- `@diviskit/mcp-server` **1.7.0** published to npm (D4→D5 migrate tools,
+  license `support_*` tools).
+
+## v1.7.0 – v1.7.7
+
+Per-release notes for diviskit-agent 1.1 – 1.7.7 live in
+`plugins/diviskit-agent/changelog.txt`.
 
 ## v1.0.0 — First public Diviskit distribution (2026-09-24)
 

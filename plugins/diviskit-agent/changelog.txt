@@ -9,6 +9,22 @@ Policy:
 - Keep entries customer-facing. Avoid internal issue numbers unless they are needed to explain a user-visible change.
 - Do not include secrets, credentials, customer data, or environment-specific URLs.
 
+## 1.7.11
+
+- `diviskit-builder` skill: module references regenerated from the Divi 5.19.1 schema (88 modules) — `module-formats.md`, the per-module maps under `references/modules/` and the SKILL.md `divi-version` are updated, and the new `divi/global-slot` module gets its own reference.
+
+## 1.7.10
+
+- `diviskit_validate_blocks` flags Divi 4 `[et_pb_*]` shortcode markup with a dedicated `legacy_shortcode` error code — detected in freeform blocks and inside named blocks' inner content. Legacy-corpus output fails loudly at validate time instead of landing as literal text in `post_content`. The builder skill and the AGENTS.md template gain an explicit never-emit-`[et_pb_*]` rule.
+
+## 1.7.9
+
+- Adds DeepSeek Harness (dsh) as a supported client: `install-skills.sh --client dsh` targets `.dsh/skills/` / `~/.dsh/skills/` (`$DSH_HOME`-aware; `.agents/skills/` is scanned too) and resolves credentials from a `dsh-mcp-client` row's `config.env` in `cordis.patch.yml` (incl. `!!js process.env.NAME` references), searched in the project and under `~/.dsh`. Setup docs, templates and dashboard copy updated.
+
+## 1.7.8
+
+- Adds opencode as a supported skill-install client: `install-skills.sh --client opencode` targets `.opencode/skills/` / `~/.config/opencode/skills/` and resolves credentials from `opencode.json[c]` (`mcp.<name>.environment`, incl. `{env:NAME}` references and JSONC). Setup docs and templates updated.
+
 ## 1.7.7
 
 - `diviskit-builder` skill: the "Oops! An Error Has Occurred" font-`hover` pitfall is generalised — `hover` must live inside the breakpoint (`<fontPath>.desktop.hover`) in every font option group (`bodyFont.body.font`, `button.decoration.font.font`, `divi/link` `decoration.font.font`, `title.decoration.font.font`, …) and in Theme Builder header/footer layouts. A wrong-level hover renders fine on the frontend but emits no hover CSS and crashes the module in the Visual Builder.

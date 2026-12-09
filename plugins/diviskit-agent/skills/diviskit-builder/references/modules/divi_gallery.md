@@ -2,8 +2,8 @@
 `divi/gallery`
 
 - Category: `module`
-- Divi version: 5.14.0
-- Schema version: `9497acfd86bde70cd3809f1f6ccd1ae3cae14651`
+- Divi version: 5.19.1
+- Schema version: `adba199f8b8c6edead2f9e779cfc40b94ac9bf6c`
 
 ## innerContent
 
@@ -18,7 +18,7 @@
 | `caption` | `object` | `caption.settings.decoration.font` |
 | `className` | `string` | — |
 | `galleryGrid` | `object` | `galleryGrid.settings.decoration.layout`, `galleryGrid.settings.decoration.layout.item`, `galleryGrid.settings.decoration.layout.item.gridColumnCount` |
-| `image` | `object` | `image.settings.decoration.image` |
+| `image` | `object` | `image.settings.decoration.image`, `image.settings.decoration.image.sizingGroup` |
 | `item` | `object` | `item.settings.decoration.border` |
 | `lock` | `object` | — |
 | `metadata` | `object` | — |
@@ -41,6 +41,7 @@
 ### `image` decoration paths
 
 - `image.settings.decoration.image`
+- `image.settings.decoration.image.sizingGroup`
 
 ### `item` decoration paths
 
